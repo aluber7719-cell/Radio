@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frecuencia Secreta 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#080b18,#151c38,#2a1850);
+overflow:hidden;
+height:100vh;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;}
+to{opacity:1;}
+}
+
+.container{
+width:90%;
+max-width:430px;
+}
+
+.radio{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(16px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:35px;
+padding:30px;
+text-align:center;
+box-shadow:
+0 0 40px rgba(255,100,255,.18),
+0 0 80px rgba(255,100,255,.08);
+}
+
+.title{
+font-size:2rem;
+margin-bottom:8px;
+text-shadow:0 0 15px rgba(255,180,255,.4);
+}
+
+.subtitle{
+opacity:.85;
+margin-bottom:25px;
+}
+
+.screen{
+background:#0d1227;
+border-radius:25px;
+padding:25px;
+min-height:260px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+box-shadow: inset 0 0 25px rgba(255,255,255,.04);
+}
+
+.frequency{
+color:#ffb3ff;
+font-size:1.2rem;
+margin-bottom:15px;
+text-shadow:0 0 15px #ff7dff;
+}
+
+.message{
+line-height:1.8;
+font-size:1rem;
+color:#f6ecff;
+}
+
+.btn{
+margin-top:22px;
+border:none;
+background:linear-gradient(45deg,#ff74d6,#9a7cff);
+padding:14px 28px;
+border-radius:50px;
+color:white;
+cursor:pointer;
+font-size:1rem;
+box-shadow:0 0 20px rgba(255,100,255,.3);
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.radio-controls{
+display:none;
+margin-top:20px;
+}
+
+.dial{
+width:95px;
+height:95px;
+border-radius:50%;
+background:linear-gradient(145deg,#1b1d38,#0d0f1d);
+margin:20px auto;
+cursor:pointer;
+box-shadow:
+0 0 20px rgba(255,255,255,.1),
+inset 0 0 15px rgba(255,255,255,.04);
+border:2px solid rgba(255,255,255,.1);
+transition:.3s;
+}
+
+.dial:active{
+transform:rotate(35deg);
+}
+
+.instructions{
+opacity:.7;
+font-size:.9rem;
+}
+
+.goodnight{
+display:none;
+animation:fadeIn 1.8s forwards;
+}
+
+.goodnight h1{
+font-size:2rem;
+color:#ffd2ff;
+margin-bottom:15px;
+text-shadow:0 0 18px #ff7eff;
+}
+
+.goodnight p{
+line-height:1.8;
+color:#fff;
+}
+
+.final-image{
+width:100%;
+margin-top:25px;
+border-radius:25px;
+box-shadow:
+0 0 30px rgba(255,160,220,.25);
+border:1px solid rgba(255,255,255,.12);
+}
+
+.tap-message{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,.08);
+padding:10px 18px;
+border-radius:20px;
+font-size:.9rem;
+backdrop-filter:blur(10px);
+display:none;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="music" autoplay loop>
+<source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<div class="tap-message" id="tapMsg">
+✨ Toca la pantalla para escuchar la transmisión
+</div>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+<div class="radio">
+
+<h1 class="title">📻 Frecuencia Secreta</h1>
+<p class="subtitle">
+88.8 FM — Solo para mi princesa 🌙
+</p>
+
+<div class="screen">
+
+<div id="startContent">
+<div class="frequency">
+✨ Señal encontrada ✨
+</div>
+
+<div class="message">
+Esta transmisión solo puede ser escuchada por una persona muy especial 💖
+</div>
+
+<button class="btn" onclick="startRadio()">
+Sintonizar ✨
+</button>
+</div>
+
+<div class="radio-controls" id="controls">
+
+<div class="frequency" id="freq">
+📡 Frecuencia 01
+</div>
+
+<div class="message" id="text">
+No sé si lo notas siempre, pero te has vuelto una parte muy importante de mis días ❤️
+</div>
+
+<div class="dial" onclick="nextFrequency()"></div>
+
+<p class="instructions">
+Toca el dial para cambiar de frecuencia ✨
+</p>
+
+</div>
+
+<div class="goodnight" id="goodnight">
+
+<h1>💖 Buenas noches, mi princesa 💖</h1>
+
+<p>
+Si esta noche no puedo abrazarte, al menos quería acompañarte un ratito antes de dormir 🌙✨
+<br><br>
+Gracias por existir y por hacer mis días más bonitos.
+<br><br>
+<strong>— De parte de tu bebé ❤️</strong>
+</p>
+
+<img src="imagen-final.png"
+class="final-image"
+alt="Buenas noches princesa">
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+// ESTRELLAS
+const starsContainer=document.getElementById("stars");
+
+for(let i=0;i<150;i++){
+let star=document.createElement("div");
+star.className="star";
+
+let size=Math.random()*3;
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+star.style.animationDuration=
+(Math.random()*4+2)+"s";
+
+starsContainer.appendChild(star);
+}
+
+// AUDIO
+const audio=document.getElementById("music");
+const tapMsg=document.getElementById("tapMsg");
+
+audio.volume=0.35;
+
+audio.play().catch(()=>{
+tapMsg.style.display="block";
+
+document.body.addEventListener("click",()=>{
+audio.play();
+tapMsg.style.display="none";
+},{once:true});
+});
+
+// MENSAJES
+const messages=[
+{
+freq:"📡 Frecuencia 01",
+text:"No sé si lo notas siempre, pero te has vuelto una parte muy importante de mis días ❤️"
+},
+{
+freq:"📡 Frecuencia 02",
+text:"A veces me descubro sonriendo sin razón… y luego recuerdo que estabas en mi cabeza ✨"
+},
+{
+freq:"📡 Frecuencia 03",
+text:"Tu forma de ser tiene algo que me calma, incluso cuando estoy hecho un caos 💖"
+},
+{
+freq:"📡 Frecuencia 04",
+text:"A veces temo no encontrar las palabras correctas, pero jamás dejaré de intentar hacerte sentir querida 🌙"
+},
+{
+freq:"📡 Frecuencia 05",
+text:"Solo quería recordarte algo muy simple esta noche: te quiero muchísimo ❤️"
+}
+];
+
+let current=0;
+
+function startRadio(){
+document.getElementById("startContent")
+.style.display="none";
+
+document.getElementById("controls")
+.style.display="block";
+}
+
+function nextFrequency(){
+current++;
+
+if(current<messages.length){
+
+document.getElementById("freq")
+.innerText=messages[current].freq;
+
+document.getElementById("text")
+.innerText=messages[current].text;
+
+}else{
+
+document.getElementById("controls")
+.style.display="none";
+
+document.getElementById("goodnight")
+.style.display="block";
+}
+}
+</script>
+
+</body>
+</html>
